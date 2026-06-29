@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}About CyberGuard AI{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+{% endblock %}
+{% block page_title %}About CyberGuard AI{% endblock %}
+
+{% block content %}
+<section class="about-hero section-glow" id="aboutHero">
+  <div class="hero-copy">
+    <span class="eyebrow">About the platform</span>
+    <h2>About CyberGuard AI</h2>
+    <p>CyberGuard AI is a privacy-first cybersecurity assistant built to help users analyze threats, strengthen passwords, and make safer security decisions with intelligent tools.</p>
+    <div class="hero-actions">
+      <a href="#features" class="btn-primary">Explore Features</a>
+      <a href="#stack" class="btn-secondary">Technology Stack</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-icon-grid">
+      <div class="hero-icon-circle"><span>AI</span></div>
+      <div class="hero-icon-block">Threat</div>
+      <div class="hero-icon-block">Password</div>
+      <div class="hero-icon-block">Privacy</div>
+    </div>
+  </div>
+</section>
+
+<section class="split-section" id="overview">
+  <div class="section-card">
+    <div class="card-header"><h3>Project Overview</h3></div>
+    <p>CyberGuard AI is an AI-powered cybersecurity platform designed to help users analyze security threats, improve password strength, and increase cyber awareness through intuitive, interactive tools.</p>
+    <p>The platform is educational, interactive, and privacy-focused. Passwords stay local to the browser while intelligent analysis helps users make safer online decisions.</p>
+  </div>
+  <div class="section-card section-highlight">
+    <div class="card-header"><h3>Why CyberGuard AI?</h3></div>
+    <ul class="feature-list">
+      <li>AI-powered threat detection for modern attack patterns.</li>
+      <li>Local password strength analysis without backend storage.</li>
+      <li>Clear security insights for every user.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mission-section" id="mission">
+  <div class="section-header">
+    <span class="eyebrow">Mission</span>
+    <h3>Making cybersecurity accessible for everyone.</h3>
+  </div>
+  <div class="mission-grid">
+    <article class="mission-card">
+      <div class="mission-icon">🔒</div>
+      <h4>Protect Users</h4>
+      <p>Help users build safer habits with AI-informed security guidance and real-time analysis.</p>
+    </article>
+    <article class="mission-card">
+      <div class="mission-icon">💡</div>
+      <h4>Educate & Empower</h4>
+      <p>Deliver insights that explain threats, password weaknesses, and how to improve them.</p>
+    </article>
+    <article class="mission-card">
+      <div class="mission-icon">🌐</div>
+      <h4>Privacy-first</h4>
+      <p>Keep sensitive password checks local in the browser and avoid backend storage.</p>
+    </article>
+  </div>
+</section>
+
+<section class="feature-section" id="features">
+  <div class="section-header">
+    <span class="eyebrow">Core Features</span>
+    <h3>Intelligent tools built for modern security workflows.</h3>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h5>Dashboard</h5>
+      <p>Centralized insights for your scans, summaries, and trends.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Threat Analysis</h5>
+      <p>Scan URLs, messages, and content for hidden risk patterns.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Password Security</h5>
+      <p>Real-time strength scoring, pattern detection, and improvement suggestions.</p>
+    </article>
+    <article class="feature-card">
+      <h5>History Tracking</h5>
+      <p>Review your past scans and stay aware of changes over time.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Real-time Analysis</h5>
+      <p>Instant feedback during threat and password inspection workflows.</p>
+    </article>
+    <article class="feature-card">
+      <h5>AI Suggestions</h5>
+      <p>Smart password improvements that keep your base password recognizable.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Interactive Reports</h5>
+      <p>Meaningful security reports with clear recommendations.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Responsive Design</h5>
+      <p>Clean experience across desktop, tablet, and mobile displays.</p>
+    </article>
+    <article class="feature-card">
+      <h5>Privacy-first</h5>
+      <p>Password analysis happens locally in the browser, not on the server.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tech-section" id="stack">
+  <div class="section-header">
+    <span class="eyebrow">Technology Stack</span>
+    <h3>Built with modern web and cybersecurity foundations.</h3>
+  </div>
+  <div class="tech-grid">
+    <article class="tech-card"><h5>Frontend</h5><p>HTML5 · CSS3 · JavaScript ES6</p></article>
+    <article class="tech-card"><h5>Backend</h5><p>Python · Flask</p></article>
+    <article class="tech-card"><h5>Development</h5><p>Git · GitHub · VS Code</p></article>
+    <article class="tech-card"><h5>Concepts</h5><p>Cybersecurity · AI · Secure UI · Responsive Design</p></article>
+  </div>
+</section>
+
+<section class="stats-section" id="stats">
+  <div class="section-header">
+    <span class="eyebrow">Performance Metrics</span>
+    <h3>Key platform facts and numbers.</h3>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card stat-counter" data-target="4"><span>4+</span><p>Core Modules</p></div>
+    <div class="stat-card stat-counter" data-target="100"><span>100%</span><p>Client-side Password Analysis</p></div>
+    <div class="stat-card stat-counter" data-target="0"><span>0</span><p>Password Storage</p></div>
+    <div class="stat-card stat-counter" data-target="100"><span>100%</span><p>Responsive Design</p></div>
+    <div class="stat-card stat-counter" data-target="5"><span>AI</span><p>Powered Security</p></div>
+    <div class="stat-card stat-counter" data-target="24"><span>Real-time</span><p>Analysis Support</p></div>
+  </div>
+</section>
+
+<section class="profile-section" id="developer">
+  <div class="developer-card">
+    <div class="profile-avatar" aria-hidden="true">KM</div>
+    <div>
+      <h3>Kush Mewada</h3>
+      <p class="profile-role">Cybersecurity Enthusiast · Full Stack Developer · AI Learner</p>
+      <p>Passionate about creating secure and intelligent web applications that balance usability, performance, and privacy.</p>
+      <div class="profile-tags">
+        <span>Cybersecurity</span><span>AI</span><span>Python</span><span>Flask</span><span>JavaScript</span><span>Problem Solving</span>
+      </div>
+      <div class="social-links">
+        <button class="btn-inline" aria-label="GitHub placeholder">GitHub</button>
+        <button class="btn-inline" aria-label="LinkedIn placeholder">LinkedIn</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <span class="eyebrow">FAQs</span>
+    <h3>Common questions about CyberGuard AI.</h3>
+  </div>
+  <div class="accordion">
+    <button class="accordion-item" aria-expanded="false">What is CyberGuard AI?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>CyberGuard AI is a cybersecurity toolkit built with AI-enhanced threat detection and password analysis tools.</p></div>
+    <button class="accordion-item" aria-expanded="false">Is my password stored?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>No. Password strength checks happen locally in the browser and are never sent to the server.</p></div>
+    <button class="accordion-item" aria-expanded="false">How does threat analysis work?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>Threat analysis uses pattern matching, heuristics, and contextual scoring to identify suspicious content.</p></div>
+    <button class="accordion-item" aria-expanded="false">Is this project open source?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>Yes, the code is designed to be shared and enhanced as a learning and portfolio project.</p></div>
+    <button class="accordion-item" aria-expanded="false">Is AI used?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>AI-like logic powers scoring, pattern detection, and password improvement suggestions.</p></div>
+    <button class="accordion-item" aria-expanded="false">Can I contribute?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>Contributions are welcome through GitHub once repository links are configured.</p></div>
+    <button class="accordion-item" aria-expanded="false">Does it work offline?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>Password analysis works offline, but some features may require an active Flask backend for scans.</p></div>
+    <button class="accordion-item" aria-expanded="false">How secure is it?<span class="accordion-icon">+</span></button>
+    <div class="accordion-panel"><p>It is built with privacy-first principles and uses client-side password evaluation to minimize risk.</p></div>
+  </div>
+</section>
+
+
+<footer class="about-footer">
+  <div class="footer-left">
+    <div class="footer-brand">CyberGuard AI</div>
+    <p>Developed by Kush Mewada</p>
+  </div>
+  <div class="footer-links">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('analyze_page') }}">Analyze</a>
+    <a href="{{ url_for('history') }}">History</a>
+    <a href="{{ url_for('password_security') }}">Password Security</a>
+  </div>
+  <button class="btn-outline back-top" type="button" id="backTop">Back to Top</button>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

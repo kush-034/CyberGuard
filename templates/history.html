@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Scan History – CyberGuard AI{% endblock %}
+{% block page_title %}Scan History{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2>All Scans</h2>
+    <div class="table-filters">
+      <input type="text" id="tableSearch" class="filter-input" placeholder="Search content..."/>
+      <select id="levelFilter" class="filter-select">
+        <option value="">All levels</option>
+        <option>CRITICAL</option>
+        <option>HIGH</option>
+        <option>MEDIUM</option>
+        <option>LOW</option>
+        <option>SAFE</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="historyTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Content</th>
+          <th>Risk Score</th>
+          <th>Threat Level</th>
+          <th>Timestamp</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for scan in scans %}
+        <tr class="table-row" data-level="{{ scan.threat_level }}">
+          <td class="mono">#{{ scan.id }}</td>
+          <td>
+            <span class="type-pill type-{{ scan.content_type }}">{{ scan.content_type.upper() }}</span>
+          </td>
+          <td class="content-cell">{{ scan.content[:70] }}{% if scan.content|length > 70 %}...{% endif %}</td>
+          <td>
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="--pct: {{ scan.risk_score }}%; --clr: {{ 'var(--red)' if scan.risk_score >= 80 else ('var(--orange)' if scan.risk_score >= 60 else ('var(--yellow)' if scan.risk_score >= 40 else 'var(--cyan)')) }}"></div>
+              <span class="score-num">{{ scan.risk_score }}</span>
+            </div>
+          </td>
+          <td><span class="badge badge-{{ scan.threat_level.lower() }}">{{ scan.threat_level }}</span></td>
+          <td class="mono time-cell">{{ scan.timestamp[:16] }}</td>
+          <td><a href="{{ url_for('report', scan_id=scan.id) }}" class="action-link">Report →</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty-row">No scans yet. <a href="{{ url_for('analyze_page') }}">Start analyzing →</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Table search + filter
+const searchInput = document.getElementById('tableSearch');
+const levelFilter = document.getElementById('levelFilter');
+const rows = document.querySelectorAll('.table-row');
+
+function filterTable() {
+  const q = searchInput.value.toLowerCase();
+  const lv = levelFilter.value;
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const level = row.dataset.level;
+    const matchSearch = !q || text.includes(q);
+    const matchLevel = !lv || level === lv;
+    row.style.display = matchSearch && matchLevel ? '' : 'none';
+  });
+}
+searchInput.addEventListener('input', filterTable);
+levelFilter.addEventListener('change', filterTable);
+</script>
+{% endblock %}

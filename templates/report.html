@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Security Report #{{ scan.id }} – CyberGuard AI{% endblock %}
+{% block page_title %}Security Report{% endblock %}
+
+{% block content %}
+<div class="report-layout">
+
+  <!-- REPORT HEADER -->
+  <div class="card report-header-card">
+    <div class="report-id-row">
+      <div>
+        <span class="report-id">Report #{{ scan.id }}</span>
+        <span class="report-date">{{ scan.timestamp[:16] }}</span>
+      </div>
+      <span class="badge badge-{{ scan.threat_level.lower() }} badge-lg">{{ scan.threat_level }}</span>
+    </div>
+    <div class="report-content-preview">
+      <span class="type-pill type-{{ scan.content_type }}">{{ scan.content_type.upper() }}</span>
+      <code class="content-code">{{ scan.content[:200] }}{% if scan.content|length > 200 %}...{% endif %}</code>
+    </div>
+    <div class="risk-summary-row">
+      <div class="risk-summary-item">
+        <span class="rs-label">Risk Score</span>
+        <span class="rs-value {{ 'danger' if scan.risk_score >= 60 else '' }}">{{ scan.risk_score }}<small>/100</small></span>
+      </div>
+      <div class="risk-summary-item">
+        <span class="rs-label">Threats Found</span>
+        <span class="rs-value">{{ scan.threats_detected|length if scan.threats_detected else 0 }}</span>
+      </div>
+      <div class="risk-summary-item">
+        <span class="rs-label">Recommendations</span>
+        <span class="rs-value">{{ scan.recommendations|length if scan.recommendations else 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREATS -->
+  {% if scan.threats_detected %}
+  <div class="card">
+    <div class="card-header"><h2>Detected Threats</h2></div>
+    {% for threat in scan.threats_detected %}
+    <div class="threat-item severity-{{ threat.severity.lower() }}">
+      <div class="threat-header">
+        <div class="threat-type-row">
+          <span class="threat-badge sev-{{ threat.severity.lower() }}">{{ threat.severity }}</span>
+          <span class="threat-type">{{ threat.type.replace('_', ' ') }}</span>
+        </div>
+        <span class="threat-impact">+{{ threat.score_impact }} pts</span>
+      </div>
+      <p class="threat-detail">{{ threat.detail }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- RECOMMENDATIONS -->
+  {% if scan.recommendations %}
+  <div class="card">
+    <div class="card-header"><h2>Security Recommendations</h2></div>
+    {% for rec in scan.recommendations %}
+    <div class="rec-item priority-{{ rec.priority.lower() }}">
+      <div class="rec-priority">{{ rec.priority }}</div>
+      <p class="rec-text">{{ rec.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- TECHNICAL DETAILS -->
+  {% if scan.analysis_details %}
+  <div class="card">
+    <div class="card-header">
+      <h2>Technical Analysis</h2>
+      <button class="btn-toggle" onclick="this.nextElementSibling.classList.toggle('hidden')">Toggle</button>
+    </div>
+    <div class="tech-details hidden">
+      <div class="tech-grid">
+        <div class="tech-item">
+          <span class="tech-label">ML Probability</span>
+          <span class="tech-value">{{ "%.1f"|format(scan.analysis_details.get('ml_probability', 0) * 100) }}%</span>
+        </div>
+        <div class="tech-item">
+          <span class="tech-label">Rule Score</span>
+          <span class="tech-value">{{ scan.analysis_details.get('rule_score', 0) }}</span>
+        </div>
+        <div class="tech-item">
+          <span class="tech-label">ML Contribution</span>
+          <span class="tech-value">{{ scan.analysis_details.get('ml_contribution', 0) }}</span>
+        </div>
+      </div>
+      {% if scan.analysis_details.get('features') %}
+      <div class="features-grid">
+        {% for k, v in scan.analysis_details.features.items() %}
+        <div class="feature-item">
+          <span class="feature-key">{{ k }}</span>
+          <span class="feature-val">{{ v if v is number else v }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="report-actions">
+    <a href="{{ url_for('analyze_page') }}" class="btn-outline">← New Scan</a>
+    <a href="{{ url_for('history') }}" class="btn-outline">View History</a>
+    <button onclick="window.print()" class="btn-outline">Print Report</button>
+  </div>
+</div>
+{% endblock %}
