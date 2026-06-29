@@ -26,6 +26,7 @@
 - **Security Recommendations** – Prioritized, actionable steps for each threat
 - **Interactive Dashboard** – Charts, trends, and analytics powered by Chart.js
 - **Scan History** – Searchable and filterable history of all analyses
+- **About Page** – Developer profile with GitHub and LinkedIn links, mission overview, and platform details
 - **Full Security Reports** – Exportable reports with IOC extraction and compliance notes
 - **Zero Cost** – 100% free and open-source stack
 
