@@ -9,15 +9,7 @@
 
 ---
 
-## 📸 Screenshots
-
-| Dashboard | Threat Analyzer | Security Report |
-|-----------|----------------|-----------------|
-| Real-time stats & charts | Multi-modal analysis input | Detailed threat breakdown |
-
----
-
-## 🚀 Features
+##  Features
 
 - **Multi-Modal Analysis** – URLs, emails, and SMS/text messages
 - **AI Risk Scoring** – 0–100 risk score via Random Forest + rule engine
@@ -87,14 +79,19 @@ cyberguard-ai/
 │   ├── dashboard.html        # Analytics dashboard
 │   ├── analyze.html          # Threat analyzer UI
 │   ├── history.html          # Scan history table
-│   └── report.html           # Detailed security report
+│   ├── report.html           # Detailed security report
+│   ├── about.html            # About page and developer profile
+│   └── password_security.html # Password security evaluator UI
 │
 ├── static/
 │   ├── css/
-│   │   └── main.css          # Complete dark-cyber design system
+│   │   ├── main.css          # Main application styles
+│   │   └── about.css         # About page styles
 │   └── js/
 │       ├── main.js           # Global utilities
-│       └── analyzer.js       # Analyzer page interactions
+│       ├── analyzer.js       # Analyzer page interactions
+│       ├── about.js          # About page animations and interactions
+│       └── password_security.js # Password strength page logic
 │
 └── data/
     ├── cyberguard.db         # SQLite database (auto-created)
